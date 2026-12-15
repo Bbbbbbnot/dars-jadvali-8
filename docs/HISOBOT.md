@@ -141,6 +141,9 @@ python app.py        →  http://127.0.0.1:5000
 4. Natija (ishlab turgan manzillar):
    - Ilova: **https://jadval-monolith.onrender.com**
    - To‘qnashuv mikroservisi: **https://jadval-conflict-service.onrender.com** (`/health`)
+   - Tekshiruv: `GET /health` → `{"conflict_mode":"remote","status":"ok"}`; `GET /api/toqnashuvlar` →
+     `"source":"mikroservis"`, 22 ta dars, to‘qnashuv 0; band A-101 auditoriyasiga dars qo‘shishga urinish
+     (`POST /api/darslar/tekshirish`) → `"ok":false`, “Auditoriya A-101 band …”.
    - Bepul tarifda servis 15 daqiqa ishlatilmasa “uxlaydi”, birinchi so‘rov ~50 s kechikishi mumkin.
    - Render bepul tarifida ish maydoniga faqat bitta bepul PostgreSQL beriladi, shuning uchun bulutdagi demo
      SQLite bilan ishlaydi (har qayta ishga tushishda demo jadval qayta yaratiladi). Doimiy baza kerak bo‘lsa,
@@ -234,6 +237,21 @@ flowchart LR
 | **build** | `docker/build-push-action` bilan obrazlar; `main` ga push bo‘lsa GHCR ga `latest` va `<commit sha>` teglari bilan yuklanadi; GitHub Actions keshi ishlatiladi |
 | **integration** | butun tizimni `docker compose up --wait` bilan ko‘taradi va `/health`, `/api/toqnashuvlar` ga so‘rov yuboradi; javobda `"source":"mikroservis"` borligini tekshiradi |
 | **deploy** | faqat `main` ga push bo‘lganda: Render deploy hook (PaaS) yoki SSH orqali VM da `git pull && docker compose up -d --build` (IaaS) |
+
+**Natija.** Repozitoriy: https://github.com/Bbbbbbnot/dars-jadvali-8. Birinchi push’dagi pipeline
+(run #1) **1 daqiqa 19 soniyada muvaffaqiyatli** tugadi (13-skrinshot):
+
+| Job | Holat | Vaqt |
+|---|---|---:|
+| Test (monolith) | ✓ | 15 s |
+| Test (conflict-service) | ✓ | 12 s |
+| Build image (monolith) → ghcr.io | ✓ | 32 s |
+| Build image (conflict-service) → ghcr.io | ✓ | 38 s |
+| Integration (docker compose) | ✓ | 52 s |
+| Deploy | ✓ | 5 s |
+
+Docker obrazlari GitHub Container Registry’ga yuklandi: `ghcr.io/bbbbbbnot/dars-jadvali-monolith`,
+`ghcr.io/bbbbbbnot/dars-jadvali-conflict-service`.
 
 Kerakli GitHub Secrets: `RENDER_DEPLOY_HOOK_MONOLITH`, `RENDER_DEPLOY_HOOK_SERVICE` (PaaS) yoki
 `SSH_HOST`, `SSH_USER`, `SSH_KEY` (IaaS). Secrets bo‘lmasa deploy bosqichi ogohlantirish beradi, lekin
@@ -450,7 +468,9 @@ Mikroservisni ajratish konteyner muhitida qo‘shimcha ~55 MiB xotira va 187 MB 
 | Yangi dars: to‘qnashuv aniqlandi (HTTP 409) ![](screenshots/05-toqnashuv-aniqlandi.jpg) | Jadvalda to‘qnashuvdagi darslar qizil ![](screenshots/06-jadvalda-toqnashuv.jpg) |
 | To‘qnashuvlar hisoboti ![](screenshots/07-toqnashuvlar-hisoboti.jpg) | Tekshiruv mikroservis orqali ![](screenshots/08-mikroservis-rejimi.jpg) |
 | Docker’dagi ilova (PostgreSQL + mikroservis) ![](screenshots/09-docker-ilova.jpg) | REST API javobi ![](screenshots/10-rest-api-javob.jpg) |
-| Docker Desktop: 3 ta konteyner ![](screenshots/11-docker-desktop-konteynerlar.jpg) | |
+| Docker Desktop: 3 ta konteyner ![](screenshots/11-docker-desktop-konteynerlar.jpg) | GitHub repozitoriy ![](screenshots/12-github-repozitoriy.jpg) |
+| GitHub Actions: CI/CD pipeline muvaffaqiyatli ![](screenshots/13-github-actions-pipeline.jpg) | Render.com: Blueprint (2 servis, Deployed) ![](screenshots/14-render-blueprint.jpg) |
+| Bulutdagi ilova (jadval-monolith.onrender.com, tekshiruv: mikroservis) ![](screenshots/15-render-bulutda-ilova.jpg) | |
 
 ## 6. Xulosa
 
