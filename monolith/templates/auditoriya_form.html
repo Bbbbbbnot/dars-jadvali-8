@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Auditoriya{% endblock %}
+{% block content %}
+<h1>{{ 'Auditoriyani tahrirlash' if aud.id else 'Yangi auditoriya' }}</h1>
+<form method="post" class="form">
+  <label>Nomi (A-101) <input name="nomi" value="{{ v.nomi or '' }}" required maxlength="30"></label>
+  <label>Bino <input name="bino" value="{{ v.bino or '' }}" required maxlength="60"></label>
+  <label>Sig‘im (o‘rinlar) <input name="sigim" type="number" min="1" max="500" value="{{ v.sigim or 30 }}" required></label>
+  <label>Turi <select name="turi">{% for t in ['ma’ruza','amaliy','laboratoriya','kompyuter'] %}<option {{ 'selected' if v.turi == t }}>{{ t }}</option>{% endfor %}</select></label>
+  <div><button class="btn">Saqlash</button> <a href="{{ url_for('auditoriyalar') }}">Bekor qilish</a></div>
+</form>
+{% endblock %}

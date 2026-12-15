@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Dars jadvali{% endblock %} — Universitet dars jadvali</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{{ url_for('index') }}">🎓 Dars jadvali</a>
+  <nav>
+    <a href="{{ url_for('index') }}">Bosh sahifa</a>
+    <a href="{{ url_for('jadval') }}">Haftalik jadval</a>
+    <a href="{{ url_for('darslar') }}">Darslar</a>
+    <a href="{{ url_for('fanlar') }}">Fanlar</a>
+    <a href="{{ url_for('oqituvchilar') }}">O‘qituvchilar</a>
+    <a href="{{ url_for('auditoriyalar') }}">Auditoriyalar</a>
+    <a href="{{ url_for('toqnashuvlar') }}">To‘qnashuvlar</a>
+  </nav>
+  <span class="mode" title="To‘qnashuvlarni tekshirish rejimi">tekshiruv: {{ 'mikroservis' if conflict_mode == 'remote' else 'lokal modul' }}</span>
+</header>
+<main>
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Universitet dars jadvali tizimi · 8-variant · Bulutli hisoblash fani</footer>
+</body>
+</html>

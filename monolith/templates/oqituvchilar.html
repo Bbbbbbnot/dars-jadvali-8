@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}O‘qituvchilar{% endblock %}
+{% block content %}
+<div class="head"><h1>O‘qituvchilar</h1><a class="btn" href="{{ url_for('oqituvchi_form') }}">+ Yangi o‘qituvchi</a></div>
+{% with placeholder="Familiya, ism, kafedra yoki email bo‘yicha qidirish" %}{% include "_search.html" %}{% endwith %}
+<table>
+  <tr><th>F.I.</th><th>Kafedra</th><th>Email</th><th class="r">Darslar</th><th></th></tr>
+  {% for o in oqituvchilar %}
+  <tr><td><a href="{{ url_for('jadval', oqituvchi=o.id) }}">{{ o.toliq_ism }}</a></td><td>{{ o.kafedra }}</td>
+      <td>{{ o.email or '—' }}</td><td class="r">{{ o.darslar|length }}</td>
+      <td class="act"><a href="{{ url_for('oqituvchi_form', oqt_id=o.id) }}">Tahrirlash</a>
+        {% with action=url_for('oqituvchi_ochir', oqt_id=o.id) %}{% include "_delete.html" %}{% endwith %}</td></tr>
+  {% else %}<tr><td colspan="5">Hech narsa topilmadi</td></tr>{% endfor %}
+</table>
+{% endblock %}

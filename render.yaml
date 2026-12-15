@@ -1,0 +1,32 @@
+# Render.com Blueprint (PaaS): New -> Blueprint -> shu repozitoriyani tanlang
+# Eslatma: Render bepul tarifida bitta ish maydoniga faqat 1 ta bepul PostgreSQL beriladi.
+# Shu sababli demo versiya SQLite bilan ishlaydi (DATABASE_URL berilmagan; har qayta ishga
+# tushishda demo jadval qayta yaratiladi). PostgreSQL ulash uchun DATABASE_URL qo'shish kifoya.
+services:
+  - type: web
+    name: jadval-conflict-service
+    runtime: docker
+    plan: free
+    dockerContext: ./conflict-service
+    dockerfilePath: ./conflict-service/Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: CONFLICT_API_KEY
+        generateValue: true
+
+  - type: web
+    name: jadval-monolith
+    runtime: docker
+    plan: free
+    dockerContext: ./monolith
+    dockerfilePath: ./monolith/Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CONFLICT_MODE
+        value: remote
+      - key: CONFLICT_API_KEY
+        fromService: { type: web, name: jadval-conflict-service, envVarKey: CONFLICT_API_KEY }
+      - key: CONFLICT_SERVICE_URL
+        sync: false   # deploy oynasida: https://jadval-conflict-service.onrender.com

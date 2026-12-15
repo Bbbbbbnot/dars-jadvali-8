@@ -1,0 +1,4 @@
+<form class="search" method="get">
+  <input name="q" value="{{ q }}" placeholder="{{ placeholder }}">
+  <button>Qidirish</button>{% if q %}<a href="{{ request.path }}">Tozalash</a>{% endif %}
+</form>

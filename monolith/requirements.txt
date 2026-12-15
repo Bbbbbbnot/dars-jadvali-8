@@ -1,0 +1,6 @@
+Flask==3.1.*
+Flask-SQLAlchemy==3.1.*
+requests==2.32.*
+python-dotenv==1.*
+psycopg[binary]==3.*
+gunicorn==23.*; sys_platform != "win32"

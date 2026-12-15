@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Auditoriyalar{% endblock %}
+{% block content %}
+<div class="head"><h1>Auditoriyalar</h1><a class="btn" href="{{ url_for('auditoriya_form') }}">+ Yangi auditoriya</a></div>
+{% with placeholder="Nomi, bino yoki turi bo‘yicha qidirish" %}{% include "_search.html" %}{% endwith %}
+<table>
+  <tr><th>Nomi</th><th>Bino</th><th>Turi</th><th class="r">Sig‘im</th><th class="r">Darslar</th><th></th></tr>
+  {% for a in auditoriyalar %}
+  <tr><td><a href="{{ url_for('jadval', auditoriya=a.id) }}">{{ a.nomi }}</a></td><td>{{ a.bino }}</td><td>{{ a.turi }}</td>
+      <td class="r">{{ a.sigim }}</td><td class="r">{{ a.darslar|length }}</td>
+      <td class="act"><a href="{{ url_for('auditoriya_form', aud_id=a.id) }}">Tahrirlash</a>
+        {% with action=url_for('auditoriya_ochir', aud_id=a.id) %}{% include "_delete.html" %}{% endwith %}</td></tr>
+  {% else %}<tr><td colspan="6">Hech narsa topilmadi</td></tr>{% endfor %}
+</table>
+{% endblock %}

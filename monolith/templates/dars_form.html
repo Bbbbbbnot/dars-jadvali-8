@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Dars{% endblock %}
+{% block content %}
+<h1>{{ 'Darsni tahrirlash' if dars.id else 'Yangi dars' }}</h1>
+{% if result and not result.ok %}
+<div class="conflicts"><b>To‘qnashuv aniqlandi ({{ result.count }} ta)</b> <span class="muted">— tekshiruv: {{ result.source }}, {{ result.elapsed_ms }} ms</span>
+  <ul>{% for c in result.conflicts %}<li><span class="badge bad">{{ c.type }}</span> {{ c.message }}</li>{% endfor %}</ul>
+  Vaqt yoki auditoriyani o‘zgartiring.</div>
+{% endif %}
+<form method="post" class="form">
+  <label>Fan <select name="fan_id" required><option value="">— tanlang —</option>{% for f in fanlar %}<option value="{{ f.id }}" {{ 'selected' if v.fan_id|string == f.id|string }}>{{ f.kodi }} — {{ f.nomi }}</option>{% endfor %}</select></label>
+  <label>O‘qituvchi <select name="oqituvchi_id" required><option value="">— tanlang —</option>{% for o in oqituvchilar %}<option value="{{ o.id }}" {{ 'selected' if v.oqituvchi_id|string == o.id|string }}>{{ o.toliq_ism }}</option>{% endfor %}</select></label>
+  <label>Auditoriya <select name="auditoriya_id" required><option value="">— tanlang —</option>{% for a in auditoriyalar %}<option value="{{ a.id }}" {{ 'selected' if v.auditoriya_id|string == a.id|string }}>{{ a.nomi }} ({{ a.turi }}, {{ a.sigim }} o‘rin)</option>{% endfor %}</select></label>
+  <label>Guruh (KI-21) <input name="guruh" value="{{ v.guruh or '' }}" required maxlength="20"></label>
+  <label>Hafta kuni <select name="kun">{% for k, n in KUNLAR.items() %}<option value="{{ k }}" {{ 'selected' if v.kun|string == k|string }}>{{ n }}</option>{% endfor %}</select></label>
+  <label>Juftlik <select name="juftlik">{% for k, n in JUFTLIKLAR.items() %}<option value="{{ k }}" {{ 'selected' if v.juftlik|string == k|string }}>{{ k }}-juftlik ({{ n }})</option>{% endfor %}</select></label>
+  <label>Hafta <select name="hafta">{% for k, n in HAFTA_NOMI.items() %}<option value="{{ k }}" {{ 'selected' if v.hafta == k }}>{{ n }}</option>{% endfor %}</select></label>
+  <label>Dars turi <select name="dars_turi">{% for t in dars_turlari %}<option {{ 'selected' if v.dars_turi == t }}>{{ t }}</option>{% endfor %}</select></label>
+  <label>Talabalar soni <input name="talabalar_soni" type="number" min="1" max="500" value="{{ v.talabalar_soni or 25 }}" required></label>
+  {% if result and not result.ok %}<label class="check"><input type="checkbox" name="majburan"> To‘qnashuvga qaramay saqlash</label>{% endif %}
+  <div><button class="btn">Tekshirish va saqlash</button> <a href="{{ url_for('darslar') }}">Bekor qilish</a></div>
+</form>
+{% endblock %}

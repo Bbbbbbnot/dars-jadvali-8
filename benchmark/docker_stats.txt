@@ -1,0 +1,11 @@
+# docker stats --no-stream (300 ta /api/toqnashuvlar so'rovidan keyin)
+NAME                              CPU %     MEM USAGE / LIMIT     MEM %
+dars-jadvali-monolith-1           0.01%     88.3MiB / 512MiB      17.25%
+dars-jadvali-conflict-service-1   0.03%     54.47MiB / 256MiB     21.28%
+dars-jadvali-db-1                 5.74%     37.25MiB / 3.699GiB   0.98%
+
+# docker images
+REPOSITORY                      TAG         SIZE
+dars-jadvali-conflict-service   latest      187MB
+dars-jadvali-monolith           latest      249MB
+postgres                        16-alpine   435MB

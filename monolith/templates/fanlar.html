@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Fanlar{% endblock %}
+{% block content %}
+<div class="head"><h1>Fanlar</h1><a class="btn" href="{{ url_for('fan_form') }}">+ Yangi fan</a></div>
+{% with placeholder="Fan nomi yoki kodi bo‘yicha qidirish" %}{% include "_search.html" %}{% endwith %}
+<table>
+  <tr><th>Kodi</th><th>Nomi</th><th class="r">Kredit</th><th class="r">Darslar</th><th></th></tr>
+  {% for f in fanlar %}
+  <tr><td>{{ f.kodi }}</td><td>{{ f.nomi }}</td><td class="r">{{ f.kredit }}</td><td class="r">{{ f.darslar|length }}</td>
+      <td class="act"><a href="{{ url_for('fan_form', fan_id=f.id) }}">Tahrirlash</a>
+        {% with action=url_for('fan_ochir', fan_id=f.id) %}{% include "_delete.html" %}{% endwith %}</td></tr>
+  {% else %}<tr><td colspan="5">Hech narsa topilmadi</td></tr>{% endfor %}
+</table>
+{% endblock %}

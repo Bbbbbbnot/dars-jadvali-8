@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Darslar{% endblock %}
+{% block content %}
+<div class="head"><h1>Darslar</h1><a class="btn" href="{{ url_for('dars_form') }}">+ Yangi dars</a></div>
+<form class="search" method="get">
+  <input name="q" value="{{ q }}" placeholder="Fan, o‘qituvchi, auditoriya yoki guruh bo‘yicha qidirish">
+  <select name="guruh"><option value="">Barcha guruhlar</option>{% for g in guruhlar %}<option {{ 'selected' if g == guruh }}>{{ g }}</option>{% endfor %}</select>
+  <select name="kun"><option value="">Barcha kunlar</option>{% for k, n in KUNLAR.items() %}<option value="{{ k }}" {{ 'selected' if k == kun }}>{{ n }}</option>{% endfor %}</select>
+  <button>Qidirish</button>{% if q or kun or guruh %}<a href="{{ url_for('darslar') }}">Tozalash</a>{% endif %}
+</form>
+<table>
+  <tr><th>Kun</th><th>Juftlik</th><th>Guruh</th><th>Fan</th><th>O‘qituvchi</th><th>Auditoriya</th><th>Turi</th><th>Hafta</th><th></th></tr>
+  {% for d in darslar %}
+  <tr><td>{{ d.kun_nomi }}</td><td>{{ d.juftlik }} <span class="muted">{{ d.vaqt }}</span></td>
+      <td><a href="{{ url_for('jadval', guruh=d.guruh) }}">{{ d.guruh }}</a></td><td>{{ d.fan.nomi }}</td>
+      <td>{{ d.oqituvchi.toliq_ism }}</td><td>{{ d.auditoriya.nomi }}</td><td>{{ d.dars_turi }}</td><td>{{ d.hafta_nomi }}</td>
+      <td class="act"><a href="{{ url_for('dars_form', dars_id=d.id) }}">Tahrirlash</a>
+        {% with action=url_for('dars_ochir', dars_id=d.id) %}{% include "_delete.html" %}{% endwith %}</td></tr>
+  {% else %}<tr><td colspan="9">Hech narsa topilmadi</td></tr>{% endfor %}
+</table>
+{% endblock %}

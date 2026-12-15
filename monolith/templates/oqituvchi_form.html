@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}O‘qituvchi{% endblock %}
+{% block content %}
+<h1>{{ 'O‘qituvchini tahrirlash' if oqt.id else 'Yangi o‘qituvchi' }}</h1>
+<form method="post" class="form">
+  <label>Familiya <input name="familiya" value="{{ v.familiya or '' }}" required maxlength="80"></label>
+  <label>Ism <input name="ism" value="{{ v.ism or '' }}" required maxlength="80"></label>
+  <label>Kafedra <input name="kafedra" value="{{ v.kafedra or '' }}" required maxlength="120"></label>
+  <label>Email <input name="email" type="email" value="{{ v.email or '' }}" placeholder="ism@univ.uz"></label>
+  <div><button class="btn">Saqlash</button> <a href="{{ url_for('oqituvchilar') }}">Bekor qilish</a></div>
+</form>
+{% endblock %}

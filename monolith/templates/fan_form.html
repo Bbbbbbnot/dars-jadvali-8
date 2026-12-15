@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Fan{% endblock %}
+{% block content %}
+<h1>{{ 'Fanni tahrirlash' if fan.id else 'Yangi fan' }}</h1>
+<form method="post" class="form">
+  <label>Kodi (CS101) <input name="kodi" value="{{ v.kodi or '' }}" required maxlength="20"></label>
+  <label>Nomi <input name="nomi" value="{{ v.nomi or '' }}" required maxlength="150"></label>
+  <label>Kredit (1–10) <input name="kredit" type="number" min="1" max="10" value="{{ v.kredit or 4 }}" required></label>
+  <div><button class="btn">Saqlash</button> <a href="{{ url_for('fanlar') }}">Bekor qilish</a></div>
+</form>
+{% endblock %}

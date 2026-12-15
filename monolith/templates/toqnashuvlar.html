@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}To‘qnashuvlar{% endblock %}
+{% block content %}
+<h1>Jadval to‘qnashuvlari</h1>
+{% if scan %}
+<div class="cards">
+  <div class="card"><span>Tekshirilgan darslar</span><b>{{ scan.total_lessons }}</b></div>
+  <div class="card"><span>To‘qnashuvlar</span><b>{{ scan.count }}</b></div>
+  <div class="card"><span>Tekshiruv manbai</span><b style="font-size:16px">{{ scan.source }}</b></div>
+  <div class="card"><span>Vaqt</span><b>{{ scan.elapsed_ms }} ms</b></div>
+</div>
+{% if scan.ok %}<div class="flash ok">✓ Jadvalda to‘qnashuv yo‘q: auditoriya, o‘qituvchi, guruh va sig‘im bo‘yicha hammasi joyida.</div>
+{% else %}
+<table>
+  <tr><th>Turi</th><th>Kun / juftlik</th><th>Tavsif</th><th>Darslar</th></tr>
+  {% for c in scan.conflicts %}
+  <tr><td><span class="badge bad">{{ c.type }}</span></td><td>{{ KUNLAR[c.kun] }}, {{ c.juftlik }}-juftlik</td><td>{{ c.message }}</td>
+      <td>{% for i in c.lesson_ids %}<a href="{{ url_for('dars_form', dars_id=i) }}">#{{ i }}</a> {% endfor %}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+<p class="muted">Tekshiriladigan qoidalar: bir auditoriyada bir vaqtda bitta dars; o‘qituvchi bir vaqtda bitta joyda; guruhning bir vaqtda bitta darsi; talabalar soni auditoriya sig‘imidan oshmasligi. Toq/juft hafta darslari bir-biri bilan to‘qnashmaydi.</p>
+{% endif %}
+{% endblock %}

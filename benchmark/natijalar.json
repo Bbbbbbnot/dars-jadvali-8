@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "n": 300,
+    "concurrency": 10,
+    "python": "3.12.8",
+    "platform": "win32",
+    "cpu_count": 8
+  },
+  "scan": {
+    "monolit": {
+      "avg_ms": 2.75,
+      "p50_ms": 2.64,
+      "p95_ms": 3.33,
+      "max_ms": 5.33,
+      "rps": 211.8,
+      "errors": 0,
+      "rss_mb": 67.5,
+      "cpu_s": 2.97,
+      "processes": 1
+    },
+    "mikroservis": {
+      "avg_ms": 4.84,
+      "p50_ms": 4.74,
+      "p95_ms": 5.65,
+      "max_ms": 8.92,
+      "rps": 159.0,
+      "errors": 0,
+      "rss_mb": 106.6,
+      "cpu_s": 4.61,
+      "processes": 2
+    }
+  },
+  "check": {
+    "monolit": {
+      "avg_ms": 5.56,
+      "p50_ms": 4.78,
+      "p95_ms": 9.78,
+      "max_ms": 23.52,
+      "rps": 122.7,
+      "errors": 0,
+      "rss_mb": 67.7,
+      "cpu_s": 4.64,
+      "processes": 1
+    },
+    "mikroservis": {
+      "avg_ms": 8.37,
+      "p50_ms": 8.16,
+      "p95_ms": 10.67,
+      "max_ms": 13.6,
+      "rps": 136.9,
+      "errors": 0,
+      "rss_mb": 106.3,
+      "cpu_s": 6.01,
+      "processes": 2
+    }
+  },
+  "servis_toglridan": {
+    "avg_ms": 2.2,
+    "p95_ms": 3.04,
+    "lessons": 22
+  }
+}

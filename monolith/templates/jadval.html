@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Haftalik jadval{% endblock %}
+{% block content %}
+<div class="head"><h1>Haftalik jadval — {{ title }}</h1><a class="btn" href="{{ url_for('dars_form', guruh=guruh) }}">+ Dars</a></div>
+<div class="chips">{% for g in guruhlar %}<a class="{{ 'on' if g == guruh and not oqt_id and not aud_id }}" href="{{ url_for('jadval', guruh=g) }}">{{ g }}</a>{% endfor %}</div>
+<form class="search" method="get">
+  <select name="oqituvchi" onchange="this.form.submit()"><option value="">O‘qituvchi bo‘yicha…</option>{% for o in oqituvchilar %}<option value="{{ o.id }}" {{ 'selected' if o.id == oqt_id }}>{{ o.toliq_ism }}</option>{% endfor %}</select>
+  <select name="auditoriya" onchange="this.form.submit()"><option value="">Auditoriya bo‘yicha…</option>{% for a in auditoriyalar %}<option value="{{ a.id }}" {{ 'selected' if a.id == aud_id }}>{{ a.nomi }}</option>{% endfor %}</select>
+</form>
+<table class="grid">
+  <tr><th class="time">Juftlik</th>{% for k, n in KUNLAR.items() %}<th>{{ n }}</th>{% endfor %}</tr>
+  {% for j, t in JUFTLIKLAR.items() %}
+  <tr><th class="time">{{ j }}-juftlik<br>{{ t }}</th>
+    {% for k in KUNLAR %}<td>
+      {% for d in grid.get((j, k), []) %}
+        <a class="lesson {{ 'bad' if d.id in bad }} {{ d.hafta if d.hafta != 'har' }}" href="{{ url_for('dars_form', dars_id=d.id) }}">
+          <b>{{ d.fan.nomi }}</b>{{ d.dars_turi }}{% if d.hafta != 'har' %} · {{ d.hafta_nomi }}{% endif %}<br>
+          <span class="muted">{{ d.auditoriya.nomi }} · {{ d.oqituvchi.familiya }}{% if oqt_id or aud_id %} · {{ d.guruh }}{% endif %}</span></a>
+      {% endfor %}
+      {% if not oqt_id and not aud_id %}<a class="add" href="{{ url_for('dars_form', guruh=guruh, kun=k, juftlik=j) }}">+</a>{% endif %}
+    </td>{% endfor %}</tr>
+  {% endfor %}
+</table>
+{% if scan %}<p class="muted">To‘qnashuv tekshiruvi: {{ scan.count }} ta ({{ scan.source }}, {{ scan.elapsed_ms }} ms). Qizil — to‘qnashuvdagi darslar.</p>{% endif %}
+{% endblock %}

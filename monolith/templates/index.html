@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Bosh sahifa{% endblock %}
+{% block content %}
+<h1>Universitet dars jadvali</h1>
+<div class="cards">
+  <div class="card"><span>Fanlar</span><b>{{ stats.fanlar }}</b></div>
+  <div class="card"><span>O‘qituvchilar</span><b>{{ stats.oqituvchilar }}</b></div>
+  <div class="card"><span>Auditoriyalar</span><b>{{ stats.auditoriyalar }}</b></div>
+  <div class="card"><span>Darslar (haftada)</span><b>{{ stats.darslar }}</b></div>
+  <div class="card"><span>To‘qnashuvlar</span><b>{% if scan %}{{ scan.count }}{% else %}—{% endif %}</b>
+    {% if scan %}<span>{{ 'jadval toza ✓' if scan.ok else 'tekshirish kerak!' }}</span>{% endif %}</div>
+</div>
+<h2>Guruhlar jadvali</h2>
+<div class="chips">{% for g in guruhlar %}<a href="{{ url_for('jadval', guruh=g) }}">{{ g }}</a>{% else %}<span class="muted">Hali dars yo‘q</span>{% endfor %}</div>
+<p><a class="btn" href="{{ url_for('dars_form') }}">+ Yangi dars qo‘shish</a>
+   <a class="btn ghost" href="{{ url_for('toqnashuvlar') }}">To‘qnashuvlarni tekshirish</a></p>
+{% if scan %}<p class="muted">Oxirgi tekshiruv: {{ scan.total_lessons }} ta dars, manba — {{ scan.source }}, {{ scan.elapsed_ms }} ms.</p>{% endif %}
+{% endblock %}
